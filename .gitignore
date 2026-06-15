@@ -6,3 +6,7 @@ out/
 *.log
 data/
 inspiration/
+.turbo/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
