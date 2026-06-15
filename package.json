@@ -1,0 +1,21 @@
+{
+  "name": "obelisk",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.30.3",
+  "description": "Obelisk — intent-compiled, principal-protected autonomous trading agent on Mantle",
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "test:unit": "turbo run test",
+    "lint": "turbo run lint",
+    "serve": "pnpm --filter @obelisk/agent serve",
+    "dev": "pnpm --filter @obelisk/agent dev"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["better-sqlite3"]
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0"
+  }
+}
