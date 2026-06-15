@@ -120,10 +120,10 @@ function getWalletClient() {
 export interface VaultState {
   owner: Address;
   agent: Address;
-  positionValue: bigint;
-  claimable: bigint;
-  baseline: bigint;
-  perTxCap: bigint;
+  positionValue: string;
+  claimable: string;
+  baseline: string;
+  perTxCap: string;
   totalUsd: number;
   claimableUsd: number;
 }
@@ -142,12 +142,12 @@ export async function getVaultState(vaultAddress: Address): Promise<VaultState> 
   return {
     owner,
     agent,
-    positionValue,
-    claimable,
-    baseline,
-    perTxCap,
-    totalUsd: Number(positionValue) / 1e18,
-    claimableUsd: Number(claimable) / 1e18,
+    positionValue: positionValue.toString(),
+    claimable: claimable.toString(),
+    baseline: baseline.toString(),
+    perTxCap: perTxCap.toString(),
+    totalUsd: Number(positionValue) / 1e6,
+    claimableUsd: Number(claimable) / 1e6,
   };
 }
 

@@ -1,0 +1,417 @@
+/* ─── Reset & Base ─── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  background: #0a0e1a;
+  color: #e0e4f0;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ─── App Container ─── */
+.app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 2rem;
+}
+
+/* ─── Header ─── */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid #1e2a4a;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.header-left h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #f0f4ff;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #7a8ab0;
+  margin-top: 0.2rem;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.agent-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: #7a8ab0;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-dot.online {
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+}
+
+.status-dot.offline {
+  background: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.5);
+}
+
+/* ─── Navigation Bar (vault input + wallet) ─── */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* ─── Vault Address Input ─── */
+.vault-input-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #111827;
+  border: 1px solid #1e2a4a;
+  border-radius: 8px;
+  flex: 1;
+  min-width: 280px;
+}
+
+.vault-input-bar label {
+  font-size: 0.85rem;
+  color: #7a8ab0;
+  white-space: nowrap;
+}
+
+.vault-input-bar input {
+  flex: 1;
+  background: #0a0e1a;
+  border: 1px solid #2a3a5a;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  color: #e0e4f0;
+  font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace;
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.vault-input-bar input:focus {
+  border-color: #3b82f6;
+}
+
+/* ─── Wallet Bar ─── */
+.wallet-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.wallet-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid #2a3a5a;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  background: #1a2540;
+  color: #e0e4f0;
+}
+
+.wallet-btn:hover:not(:disabled) {
+  border-color: #3b82f6;
+  background: #1e2a4a;
+}
+
+.wallet-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wallet-btn.connect {
+  border-color: #22c55e;
+  color: #22c55e;
+}
+
+.wallet-btn.connect:hover:not(:disabled) {
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.wallet-btn.network {
+  border-color: #f59e0b;
+  color: #f59e0b;
+}
+
+.wallet-btn.network:hover:not(:disabled) {
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.wallet-btn.faucet {
+  border-color: #8b5cf6;
+  color: #8b5cf6;
+}
+
+.wallet-btn.faucet:hover:not(:disabled) {
+  background: rgba(139, 92, 246, 0.1);
+}
+
+.wallet-address {
+  font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace;
+  font-size: 0.8rem;
+  color: #22c55e;
+  padding: 0.4rem 0.75rem;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: 8px;
+}
+
+.network-badge {
+  font-size: 0.75rem;
+  color: #22c55e;
+  padding: 0.3rem 0.6rem;
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  border-radius: 6px;
+}
+
+.wallet-hint {
+  font-size: 0.8rem;
+  color: #7a8ab0;
+  font-style: italic;
+}
+
+.faucet-success {
+  font-size: 0.75rem;
+  color: #22c55e;
+  font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace;
+}
+
+.faucet-error {
+  font-size: 0.75rem;
+  color: #ef4444;
+}
+
+/* ─── Dashboard Grid ─── */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.positions-section {
+  margin-bottom: 1.5rem;
+}
+
+/* ─── Cards ─── */
+.card {
+  background: linear-gradient(135deg, #111827 0%, #0f172a 100%);
+  border: 1px solid #1e2a4a;
+  border-radius: 12px;
+  padding: 1.25rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  border-color: #2a3a5a;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+.card h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #c0d0f0;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #1e2a4a;
+}
+
+/* ─── Table ─── */
+.dashboard-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dashboard-table td {
+  padding: 0.4rem 0;
+  font-size: 0.9rem;
+}
+
+.dashboard-table .label {
+  color: #7a8ab0;
+  width: 50%;
+}
+
+.dashboard-table .value {
+  text-align: right;
+  font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace;
+  color: #e0e4f0;
+}
+
+.dashboard-table .highlight {
+  color: #f0f4ff;
+  font-weight: 600;
+}
+
+.dashboard-table .yield {
+  color: #22c55e;
+  font-weight: 600;
+}
+
+.dashboard-table .positive {
+  color: #22c55e;
+}
+
+.dashboard-table .negative {
+  color: #ef4444;
+}
+
+/* ─── Badges ─── */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.badge.long {
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.badge.short {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.badge.neutral {
+  background: rgba(120, 138, 176, 0.15);
+  color: #7a8ab0;
+  border: 1px solid rgba(120, 138, 176, 0.3);
+}
+
+/* ─── Reasoning Box ─── */
+.reasoning-box {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #b0c0e0;
+  line-height: 1.6;
+}
+
+/* ─── Positions Grid ─── */
+.positions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.position-card {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid #1e2a4a;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.position-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #1e2a4a;
+}
+
+.position-symbol {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #f0f4ff;
+}
+
+/* ─── Loading / Error / Empty States ─── */
+.loading {
+  color: #7a8ab0;
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+.error {
+  color: #ef4444;
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+.empty {
+  color: #7a8ab0;
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+/* ─── Footer ─── */
+.footer {
+  text-align: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid #1e2a4a;
+  color: #4a5a7a;
+  font-size: 0.8rem;
+}
+
+.footnote {
+  color: #4a5a7a;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .app {
+    padding: 0.75rem;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .positions-grid {
+    grid-template-columns: 1fr;
+  }
+}

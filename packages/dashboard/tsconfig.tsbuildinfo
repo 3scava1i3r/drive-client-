@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/marketdata.tsx","./src/components/positions.tsx","./src/components/strategysignal.tsx","./src/components/vaultstate.tsx","./src/components/walletbar.tsx","./src/hooks/useapi.ts","./src/hooks/usefaucet.ts","./src/hooks/usewallet.ts"],"version":"5.9.3"}
