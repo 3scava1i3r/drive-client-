@@ -1,0 +1,44 @@
+{
+  "name": "obelisk",
+  "version": "0.1.0",
+  "description": "Autonomous principal-protected vault agent on Mantle",
+  "endpoints": {
+    "server": {
+      "port": 3001,
+      "protocol": "http"
+    },
+    "actions": [
+      {
+        "name": "vault_state",
+        "description": "Read vault state from chain",
+        "path": "/api/vault/state",
+        "method": "GET",
+        "parameters": {
+          "address": {
+            "type": "string",
+            "description": "Vault contract address",
+            "required": true
+          }
+        }
+      },
+      {
+        "name": "market_state",
+        "description": "Live Bybit market data",
+        "path": "/api/market/state",
+        "method": "GET"
+      },
+      {
+        "name": "strategy_signal",
+        "description": "Current strategy signal",
+        "path": "/api/strategy/signal",
+        "method": "GET"
+      },
+      {
+        "name": "positions",
+        "description": "Open PikePerps positions",
+        "path": "/api/positions",
+        "method": "GET"
+      }
+    ]
+  }
+}
