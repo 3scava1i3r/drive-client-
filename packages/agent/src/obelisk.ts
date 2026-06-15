@@ -1,14 +1,13 @@
-import { env, CONTRACTS } from "./config.js";
 import { logger } from "./logging/logger.js";
 import { runCycle } from "./loop/main.js";
 
 const INTERVAL_MS = 60_000;
 
-export async function runDaemon(vaultAddress: `0x${string}`, perpToken: `0x${string}`) {
+export async function runDaemon(vaultAddress: `0x${string}`, perpToken: `0x${string}`, agentAddress: `0x${string}`) {
   const config = {
     vaultAddress,
     perpToken,
-    agentAddress: (await import("viem/accounts")).privateKeyToAccount(env.AGENT_PRIVATE_KEY!).address,
+    agentAddress,
     maxLeverage: 20,
     preferredLeverage: 2,
     maxPositionPct: 20,

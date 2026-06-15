@@ -5,6 +5,10 @@ interface SignalResult {
   direction: "LONG" | "SHORT" | null;
   confidence: number;
   reason: string;
+  ema20: number;
+  ema50: number;
+  rsi: number;
+  fundingRate: number;
 }
 
 function calculateEMA(prices: number[], period: number): number {
@@ -45,7 +49,7 @@ export async function evaluateSignal(): Promise<SignalResult> {
   ]);
 
   if (candles.length < 20) {
-    return { direction: null, confidence: 0, reason: "Insufficient candle data" };
+    return { direction: null, confidence: 0, reason: "Insufficient candle data", ema20: 0, ema50: 0, rsi: 50, fundingRate: 0 };
   }
 
   const closes = candles.map((c) => c.close);
@@ -73,6 +77,7 @@ export async function evaluateSignal(): Promise<SignalResult> {
       direction: "LONG",
       confidence: 0.75,
       reason: `Uptrend confirmed, RSI ${rsi.toFixed(1)}, momentum positive`,
+      ema20, ema50, rsi, fundingRate,
     };
   }
 
@@ -81,6 +86,7 @@ export async function evaluateSignal(): Promise<SignalResult> {
       direction: "SHORT",
       confidence: 0.7,
       reason: `Downtrend confirmed, RSI ${rsi.toFixed(1)}, momentum negative`,
+      ema20, ema50, rsi, fundingRate,
     };
   }
 
@@ -88,5 +94,6 @@ export async function evaluateSignal(): Promise<SignalResult> {
     direction: null,
     confidence: 0,
     reason: `No clear setup. Trend: ${isUptrend ? "up" : isDowntrend ? "down" : "neutral"}, RSI: ${rsi.toFixed(1)}`,
+    ema20, ema50, rsi, fundingRate,
   };
 }

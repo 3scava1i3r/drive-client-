@@ -30,7 +30,7 @@ contract VaultForkTest is Test {
         // MNT on Mantle mainnet
         mntAddress = address(0xDeadDeAddeAddEAddeadDEaDDEAdDeaDDeAD0000);
         // ETH/USD Chainlink feed on Mantle mainnet (for testing the oracle interface)
-        rateFeedAddress = address(0x5bc7e12f2D0F0B9f4b26594F9D0e0D7b1a9aD5);
+        rateFeedAddress = address(0x5bc7Cf88EB131DB18b5d7930e793095140799aD5);
 
         vault = new ProtectionVault(address(this), mntAddress, rateFeedAddress);
     }

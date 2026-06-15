@@ -6,8 +6,10 @@ import type { Address } from "viem";
 async function main() {
   logger.info("Obelisk Agent Starting");
 
+  let agentAddress: Address | undefined;
   if (env.AGENT_PRIVATE_KEY) {
-    logger.info(`Agent address: ${privateKeyToAccount(env.AGENT_PRIVATE_KEY!).address}`);
+    agentAddress = privateKeyToAccount(env.AGENT_PRIVATE_KEY!).address;
+    logger.info(`Agent address: ${agentAddress}`);
   } else {
     logger.info("No agent private key configured - running in read-only mode");
   }
@@ -17,7 +19,7 @@ async function main() {
 
   if (vault) {
     const { runDaemon } = await import("./obelisk.js");
-    runDaemon(vault, perpToken).catch((err) => {
+    runDaemon(vault, perpToken, agentAddress ?? vault).catch((err) => {
       logger.error({ err }, "Daemon exited");
       process.exit(1);
     });
