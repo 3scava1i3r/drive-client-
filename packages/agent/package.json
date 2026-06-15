@@ -1,0 +1,36 @@
+{
+  "name": "@obelisk/agent",
+  "version": "0.1.0",
+  "description": "Obelisk agent — intent-compiled, principal-protected autonomous trading agent on Mantle",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "serve": "tsx --watch src/server.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.11",
+    "@langchain/core": "^1.1.0",
+    "@langchain/openai": "^1.2.0",
+    "@metamask/smart-accounts-kit": "0.4.0-beta.1",
+    "@obelisk/common": "workspace:*",
+    "better-sqlite3": "^12.8.0",
+    "dotenv": "^17.3.0",
+    "drizzle-orm": "^0.45.1",
+    "hono": "^4.12.8",
+    "nanoid": "^5.1.7",
+    "pino": "^10.3.1",
+    "viem": "^2.31.4",
+    "zod": "^4.3.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^20.19.37",
+    "drizzle-kit": "^0.31.9",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^4.1.0"
+  }
+}
